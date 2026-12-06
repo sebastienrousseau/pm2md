@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
-- Raised the `cross-spawn` override to `^7.1.0` (GHSA-m6qr-m48x-3xhh); the lockfile moves from 7.0.6 to 7.1.2.
+- Raised the `cross-spawn` override to `^7.1.1` (GHSA-m6qr-m48x-3xhh, GHSA-ghv9-86vm-4v8m, GHSA-w3gc-668g-rf8f); the lockfile moves from 7.0.6 to 7.1.2.
 - Added a `terser` override at `^5.51.3` (GHSA-6jpm-p5cq-9q44); the lockfile moves from 5.50.0 to 5.51.4.
 
 ## [0.0.4] - 2026-11-19
