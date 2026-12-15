@@ -11,6 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Raised the `cross-spawn` override to `^7.1.1` (GHSA-m6qr-m48x-3xhh, GHSA-ghv9-86vm-4v8m, GHSA-w3gc-668g-rf8f); the lockfile moves from 7.0.6 to 7.1.2.
 - Added a `terser` override at `^5.51.3` (GHSA-6jpm-p5cq-9q44); the lockfile moves from 5.50.0 to 5.51.4.
+- Added a `minimatch` override at `^11.0.8` for 7.x to 11.x (GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4); the lockfile moves 9.0.9 and 10.2.6 to 11.0.10. The old 9.x override is folded into it.
+- Replaced the `glob` 10.x override with one at `^14.0.6` for 7.x to 14.x (GHSA-c6wh-w8c3-cv3g and the AbortSignal advisory fixed in 13.0.7); the lockfile moves 7.2.3 and 10.5.0 to 14.0.7.
+- Added a `test-exclude` override at `^7.0.2`: 6.x promisifies the glob 7 callback API, which glob 14 no longer has, so coverage instrumentation failed to load.
+
+### Changed
+
+- Recorded the approval of `@isaacs/nonrecursive-glob-match`, the one new package `minimatch` 11 brings, in `DEPENDENCIES.md`. The relock removes 10 packages, among them `inflight`, `jackspeak` and `foreground-child`, and the lockfile shrinks from 926 to 910 entries.
 
 ## [0.0.4] - 2026-11-19
 
