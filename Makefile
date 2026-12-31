@@ -94,6 +94,10 @@ lint-fix:
 	@echo "Running eslint --fix..."
 	npx eslint . --fix
 
+# @HELP Install the built package into an empty folder and check its manual page.
+man:
+	./scripts/man-check.sh
+
 # @HELP Display the help menu.
 help:
 	@ echo
@@ -121,4 +125,4 @@ help:
 	@ awk '/^# @HELP/{ comment = substr($$0, 8) } comment && /^[a-zA-Z][a-zA-Z0-9_-]+ ?\?=/{ print "   ", $$1, $$2, comment }' $(MAKEFILE_LIST) | column -t -s '?=' | sort
 	@ echo ''
 
-.PHONY: pm2md install update build publish deps clean lint lint-fix help doc
+.PHONY: pm2md install update build publish deps clean lint lint-fix man help doc

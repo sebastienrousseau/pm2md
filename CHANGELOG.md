@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.6] - Unreleased
+
+### Added
+
+- A manual page, `man pm2md`, which npm installs with the package. A test compares its options with `--help` and its version with `package.json`; `make man` installs the package into an empty folder and fails if the page is missing or man has a warning about it. CI runs it.
+
 ## [0.0.5] - Unreleased
 
 ### Security

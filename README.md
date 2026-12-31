@@ -44,6 +44,8 @@ You can install Postman2Markdown globally using npm:
 npm install -g @sebastienrousseau/pm2md
 ```
 
+The package also installs the manual page: `man pm2md`.
+
 ## Usage
 
 To generate markdown documentation from a Postman collection, run the following
