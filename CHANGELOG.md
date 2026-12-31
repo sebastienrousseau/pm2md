@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.7] - Unreleased
+
+### Security
+
+- Raised the `js-yaml` overrides to `^3.15.3` and `^4.3.3` (GHSA-2xrw-5p2q-h55j, high).
+- Raised the `glob` override to `^15.0.10` (GHSA-ph72-6qx5-m2gq, GHSA-c2rc-mfgr-7g6v, GHSA-hp5p-9wvv-f553); the lockfile moves from 14.0.7 to 15.0.10.
+- Raised the `minimatch` override to `^11.0.22` (GHSA-x3pc-7mcg-p4r2, GHSA-49wm-jrhm-7jr8, GHSA-2mvf-44v5-7m6v); the lockfile moves from 11.0.10 to 11.0.22.
+- Added `semver` overrides at `^6.3.2` and `^7.8.6` (GHSA-rfgr-cjwv-66j6).
+- Still open: GHSA-p9q2-3w37-w9wr and GHSA-69rp-mmxg-f33g (fixed in `minimatch` 11.0.25) and GHSA-w4g8-mp59-hhc3 (fixed in `glob` 15.0.14). Those versions are less than seven days old. All of these packages are development tools and are not installed with pm2md.
+
+### Changed
+
+- The lockfile loses `lru-cache` 11 and `minipass`, which `path-scurry` 4 no longer needs.
+
 ## [0.0.6] - Unreleased
 
 ### Added
