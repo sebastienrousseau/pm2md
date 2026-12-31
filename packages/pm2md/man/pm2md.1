@@ -1,0 +1,114 @@
+.\" SPDX-License-Identifier: Apache-2.0 OR MIT
+.\"
+.\" Written by hand. __tests__/man.spec.ts compares the options here with
+.\" what --help prints, and the version with package.json.
+.TH PM2MD 1 2026-12-31 "pm2md 0.0.6" "User Commands"
+.SH NAME
+pm2md \- write Markdown documentation from an API description
+.SH SYNOPSIS
+.B pm2md
+.I file
+.RI [ options ]
+.SH DESCRIPTION
+.B pm2md
+reads a Postman collection, a Swagger 2.0 document or an OpenAPI 3 document, in
+JSON or YAML, and writes its documentation as Markdown.
+.PP
+The result goes beside the input file, with the same name and the ending
+.BR .md .
+A file with that name is overwritten.
+.PP
+The values of authorisation, and of headers with a name such as X\-API\-Key or
+Cookie, are replaced with [REDACTED].
+Look at the result before you publish it: a secret in another place, such as a
+request body, an address or a description, stays.
+.SH OPTIONS
+.TP
+.BR \-f ", " \-\-format " \fItype\fR"
+The kind of input:
+.BR auto ,
+.BR postman ,
+.B swagger
+or
+.BR openapi .
+The default is
+.BR auto ,
+which finds it out from the content.
+.TP
+.BR \-o ", " \-\-output " \fIpath\fR"
+Write to this file.
+Folders that do not exist are made.
+The name always gets the ending
+.BR .md ,
+in the place of any other.
+.TP
+.B \-\-stdout
+Print the result to the standard output, and write no file.
+.TP
+.B \-\-toc
+Add a table of contents.
+.TP
+.B \-\-llms\-txt
+Write a short index in the llms.txt format instead of the documentation.
+.TP
+.B \-\-llms\-full
+Write compact Markdown for language models, llms\-full.txt, instead of the
+documentation.
+.TP
+.B \-\-no\-redact
+Keep the values that would be replaced with [REDACTED].
+.TP
+.B \-\-no\-footer
+Leave out the footer that names pm2md.
+.TP
+.BR \-q ", " \-\-quiet
+Do not print what the program is doing.
+.TP
+.BR \-v ", " \-\-version
+Print the version and end.
+.TP
+.BR \-h ", " \-\-help
+Print a short help text and end.
+.SH EXIT STATUS
+.TP
+.B 0
+The documentation was written, or the help or the version was printed.
+.TP
+.B 1
+An option was not valid, no file was named, or the file could not be read,
+understood or written.
+A message on the standard error says what was wrong.
+.SH EXAMPLES
+Write api.md beside a Postman collection:
+.PP
+.RS 4
+.EX
+pm2md api.json
+.EE
+.RE
+.PP
+Write the documentation of an OpenAPI document to another folder, with a table
+of contents:
+.PP
+.RS 4
+.EX
+pm2md openapi.yaml \-\-toc \-\-output docs/api.md
+.EE
+.RE
+.PP
+Print an index for language models:
+.PP
+.RS 4
+.EX
+pm2md openapi.yaml \-\-llms\-txt \-\-stdout
+.EE
+.RE
+.SH REPORTING BUGS
+Report bugs at
+.IR https://github.com/sebastienrousseau/pm2md/issues .
+.PP
+Report a security problem as SECURITY.md in the same repository says, not in a
+public issue.
+.SH SEE ALSO
+The documentation is at
+.IR https://pm2md.com .

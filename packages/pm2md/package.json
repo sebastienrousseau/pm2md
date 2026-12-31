@@ -1,6 +1,6 @@
 {
   "name": "@sebastienrousseau/pm2md",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "description": "Generates markdown documentation from Postman collections and API specifications.",
   "homepage": "https://pm2md.com",
   "keywords": [
@@ -26,8 +26,12 @@
   "main": "./dist/index.js",
   "typings": "./dist/index.d.ts",
   "type": "commonjs",
+  "man": [
+    "man/pm2md.1"
+  ],
   "files": [
-    "dist/**/*"
+    "dist/**/*",
+    "man/"
   ],
   "scripts": {
     "build": "tsc --build tsconfig.json",
